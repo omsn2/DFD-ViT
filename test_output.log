@@ -1,0 +1,26 @@
+
+============================================================
+DFD-ViT Project Health Check
+============================================================
+============================================================
+Testing Module Imports...
+============================================================
+Traceback (most recent call last):
+  File "E:\DFD-ViT\test_project.py", line 214, in main
+    results[test_name] = test_func()
+  File "E:\DFD-ViT\test_project.py", line 33, in test_imports
+    print(f"\u2713 {name:20} - OK")
+  File "C:\Users\omkar nagansur\AppData\Local\Programs\Python\Python310\lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2713' in position 0: character maps to <undefined>
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\DFD-ViT\test_project.py", line 248, in <module>
+    success = main()
+  File "E:\DFD-ViT\test_project.py", line 216, in main
+    print(f"\n\u2717 {test_name} crashed: {str(e)}")
+  File "C:\Users\omkar nagansur\AppData\Local\Programs\Python\Python310\lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2717' in position 2: character maps to <undefined>

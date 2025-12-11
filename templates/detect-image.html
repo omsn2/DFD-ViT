@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a192f">
+    <meta name="description"
+        content="DeepFake Detection - Advanced AI-powered image analysis for detecting manipulated images with high accuracy">
+    <meta name="keywords"
+        content="deepfake detection, AI image analysis, image manipulation detection, artificial intelligence">
+    <meta property="og:title" content="DeepFake Detection - Image Analysis">
+    <meta property="og:description" content="Advanced AI-powered image analysis for detecting manipulated images">
+    <meta property="og:type" content="website">
+    <title>DeepFake Detection - Image Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <style>
+        /* Base styles */
+        :root {
+            --primary-color: #1a1a1a;
+            --primary-dark: #1a1a1a;
+            --bg-dark: #fff;
+            --bg-darker: #fff;
+            --text-light: #1a1a1a;
+            --border-color: rgba(100, 255, 218, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--bg-dark);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            color: #1a1a1a;
+        }
+
+        .navbar-brand {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            color: var(--primary-dark);
+        }
+
+        .navbar-nav {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            background: #1a1a1a;
+            color: #fff;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #1a1a1a;
+            background: #fff;
+        }
+
+        .nav-link.active {
+            background: rgba(100, 255, 218, 0.1);
+            color: var(--primary-color);
+        }
+
+        .nav-link.highlight {
+            background: #1a1a1a;
+            color: #fff;
+        }
+
+        .nav-link.highlight:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Content */
+        .content {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeIn 0.5s ease-in-out;
+            flex: 1;
+        }
+
+        .heading {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .para {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        /* Upload Section */
+        .upload-section {
+            margin: 2rem 0;
+        }
+
+        .upload-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 2rem;
+            /* border-radius: 8px;
+            border: 1px solid var(--border-color); */
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .file-input-wrapper input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-label {
+            display: block;
+            padding: 1rem 2rem;
+            background: rgba(100, 255, 218, 0.1);
+            border: 2px dashed var(--primary-color);
+            border-radius: 8px;
+            text-align: center;
+            color: var(--primary-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-label:hover {
+            background: rgba(100, 255, 218, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Loading States */
+        .loading-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(100, 255, 218, 0.1);
+            border-top: 3px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .loading-text {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+
+        /* Results Section */
+        .result-container {
+            background: var(--bg-darker);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .result-heading {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+
+        .result-content {
+            display: grid;
+            place-items: center;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .result-text {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .result-text.fake {
+            color: #ff4d4d;
+        }
+
+        .result-text.real {
+            color: #4dff4d;
+        }
+
+        .confidence-text {
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+
+        /* Analysis Details */
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .detail-item {
+            background: rgba(17, 34, 64, 0.3);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .detail-label {
+            display: block;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        /* Frames Grid */
+        .frames-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .frame-item {
+            position: relative;
+            background: rgba(17, 34, 64, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .frame-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .frame-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .frame-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 0.5rem;
+            background: rgba(17, 34, 64, 0.8);
+            text-align: center;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .frame-item:hover .frame-info {
+            transform: translateY(0);
+        }
+
+        .frame-number {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .footer {
+            display: none;
+            margin-top: auto;
+            padding: 3rem 0;
+            background: var(--bg-darker);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .footer-section {
+            flex: 1;
+        }
+
+        .footer-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .footer-link {
+            color: var(--text-light);
+            text-decoration: none;
+            display: block;
+            margin: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--primary-color);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 0.5rem;
+            }
+
+            .navbar-nav {
+                flex-direction: column;
+                width: 100%;
+                gap: 0.5rem;
+                margin-top: 1rem;
+            }
+
+            .nav-link {
+                width: 100%;
+                text-align: center;
+            }
+
+            .content {
+                padding: 1rem;
+            }
+
+            .result-content {
+                grid-template-columns: 1fr;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Utility Classes */
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        .error-message {
+            color: #ff4d4d;
+            background: rgba(255, 77, 77, 0.1);
+            border: 1px solid #ff4d4d;
+            padding: 0.75rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+            text-align: center;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--primary-color);
+            color: var(--bg-dark);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .cta-button:disabled {
+            background: #4a5568;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .feature-card {
+            /* border: 1px solid var(--border-color);
+            border-radius: 8px; */
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-card h3 {
+            color: #1a1a1a;
+        }
+
+        body {
+            background: #fff;
+        }
+
+        .section-heading {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .frames-description,
+        .comparison-description {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .result-box {
+            background: rgba(17, 34, 64, 0.3);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            color: #1a1a1a;
+        }
+
+        .result-box h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+
+        .result-box p {
+            margin: 0.5rem 0;
+        }
+
+        .result-box img {
+            margin: 1rem 0;
+        }
+
+        
+        .result-header {
+            color: #1a1a1a;
+        }
+
+        .result-content {
+            background: #fff;
+            color: #1a1a1a;
+        }
+
+        .upload-info {
+            color: #1a1a1a;
+        } 
+
+        .result-container {
+            background: #fff;
+            color: #1a1a1a;
+        }
+
+        .result-heading {
+            color: #1a1a1a;
+        }
+
+        .analysis-details {
+            color: #1a1a1a;
+        }
+
+        .detail-label {
+            color: #1a1a1a;
+        }
+
+        .section-heading {
+            color: #1a1a1a;
+        }
+
+        .footer {
+            display: hidden;
+        }
+    </style>
+</head>
+
+<body>
+    {% if data %}
+    <script>
+        window.data = {{ data | tojson | safe }};
+    </script>
+    {% endif %}
+
+    <div id="root">
+        <nav class="navbar">
+            <a href="{{ url_for('homepage') }}" class="navbar-brand">DeepFake Detection</a>
+            <div class="navbar-nav">
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('homepage') }}" class="nav-link active">Home</a>
+                <a href="{{ url_for('logout') }}" class="nav-link">Logout</a>
+                {% else %}
+                <a href="{{ url_for('signup') }}" class="nav-link highlight">Sign Up</a>
+                {% endif %}
+            </div>
+        </nav>
+
+        <main class="content" role="main">
+            <h1 class="heading">Detect DeepFake Images</h1>
+            <p class="para">Upload your image for AI-powered analysis to detect potential manipulation.</p>
+
+            <!-- Upload Section -->
+            <section class="upload-section" aria-labelledby="upload-heading">
+                <h2 id="upload-heading" class="visually-hidden">Image Upload</h2>
+                <form action="{{ url_for('detect.detect_image') }}" method="post" enctype="multipart/form-data" class="feature-card"
+                    id="upload-form">
+                    <div class="upload-container">
+                        <div class="file-input-wrapper">
+                            <input type="file" name="image" accept=".jpg, .jpeg, .png, .gif" required id="image-input"
+       aria-label="Choose an image file to analyze">
+
+                            <label for="image-input" class="file-label">Choose Image</label>
+                        </div>
+                        <div id="image-preview-container" style="display: none;" aria-live="polite">
+                            <img id="image-preview" src="" alt="Preview of selected image" style="max-width: 100%; border-radius: 8px;">
+                        </div>
+                        <div class="loading-container" id="loading-container" style="display: none;">
+                            <div class="loading-spinner"></div>
+                            <p class="loading-text">Analyzing image...</p>
+                        </div>
+                        <div id="error-message" class="error-message" role="alert" style="display: none;"></div>
+                        <button type="submit" class="cta-button" id="analyze-btn">Analyze Image</button>
+                    </div>
+                    <p class="upload-info">Supported formats: JPG, PNG, GIF (Max size: 100MB)</p>
+                </form>
+            </section>
+
+            <!-- Results Section -->
+            <div id="results" style="display: none;" role="region" aria-label="Analysis Results">
+                <!-- Prediction Result -->
+                <div class="result-container">
+                    <h2 class="result-heading">Analysis Result</h2>
+                    <div class="result-content">
+                        <div class="result-text-container">
+                            <p id="result-text" class="result-text" role="status" aria-live="polite"></p>
+                            <p id="confidence-text" class="confidence-text" aria-live="polite"></p>
+                        </div>
+                        <!-- <div class="analysis-graph">
+                            <img id="confidence-image" src="" alt="Confidence Graph" style="max-width: 100%;">
+                        </div> -->
+                    </div>
+                </div>
+
+                <!-- Blockchain result -->
+                {% if data %}
+                <div class="result-box">
+                    <h3>Prediction Result: {{ data.output }}</h3>
+                    <p>Confidence: {{ data.confidence }}%</p>
+                    <p>Processing Time: {{ data.processing_time }}s</p>
+
+                    {% if data.ipfs_cid %}
+                    <p>IPFS Link: <a href="https://ipfs.io/ipfs/{{ data.ipfs_cid }}" target="_blank">{{ data.ipfs_cid }}</a></p>
+                    {% endif %}
+                    
+                    {% if data.image_hash %}
+                    <p>SHA-256 Hash: <code>{{ data.image_hash }}</code></p>
+                    {% endif %}
+
+                    <p style="color: green; font-weight: bold;">
+                        ✅ Verified using Blockchain
+                    </p>
+
+                    {% if data.confidence_image %}
+                    <img src="/static/{{ data.confidence_image }}" alt="Confidence Graph" style="width: 300px;">
+                    {% endif %}
+                    
+                    {% if data.comparison_image %}
+                    <img src="/static/{{ data.comparison_image }}" alt="Model Comparison" style="width: 300px;">
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                <!-- Dataset Comparison Section
+                <div class="feature-card">
+                    <h3>Model Performance Comparison</h3>
+                    <p class="comparison-description">Our model's accuracy compared to other datasets</p>
+                    <div class="comparison-graph">
+                        <img id="comparison-image" src="" alt="Dataset Comparison Graph" style="max-width: 100%;">
+                    </div>
+                </div> -->
+
+                <!-- Analysis Details -->
+                <div class="feature-card">
+                    <h3>Analysis Details</h3>
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Processing Time</span>
+                            <span id="processing-time" class="detail-value" aria-live="polite">0s</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Model Confidence</span>
+                            <span id="model-confidence" class="detail-value" aria-live="polite">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const imageInput = document.getElementById('image-input');
+            const imagePreview = document.getElementById('image-preview');
+            const imagePreviewContainer = document.getElementById('image-preview-container');
+            const uploadForm = document.getElementById('upload-form');
+            const analyzeBtn = document.getElementById('analyze-btn');
+            const loadingContainer = document.getElementById('loading-container');
+            const errorMessage = document.getElementById('error-message');
+            const resultsDiv = document.getElementById('results');
+
+            // Image preview functionality
+            imageInput?.addEventListener('change', function () {
+                errorMessage.style.display = 'none';
+                if (this.files && this.files[0]) {
+                    const file = this.files[0];
+                    // Check file size (100MB = 100 * 1024 * 1024 bytes)
+                    if (file.size > 100 * 1024 * 1024) {
+                        errorMessage.textContent = 'File size exceeds 100MB limit';
+                        errorMessage.style.display = 'block';
+                        this.value = '';
+                        imagePreviewContainer.style.display = 'none';
+                        return;
+                    }
+
+                    const fileURL = URL.createObjectURL(file);
+                    imagePreview.src = fileURL;
+                    imagePreviewContainer.style.display = 'block';
+
+                    // Update file label
+                    const fileLabel = document.querySelector('.file-label');
+                    fileLabel.textContent = file.name;
+                } else {
+                    imagePreviewContainer.style.display = 'none';
+                    imagePreview.src = '';
+                }
+            });
+
+            // Form submission handling
+            uploadForm?.addEventListener('submit', function (e) {
+                if (!imageInput.files || !imageInput.files[0]) {
+                    e.preventDefault();
+                    errorMessage.textContent = 'Please select an image file';
+                    errorMessage.style.display = 'block';
+                    return;
+                }
+
+                loadingContainer.style.display = 'flex';
+                analyzeBtn.disabled = true;
+                errorMessage.style.display = 'none';
+            });
+
+            // Results handling
+            if (typeof window.data !== 'undefined' && window.data) {
+                try {
+                    const parsedData = window.data;
+                    const resultText = document.getElementById('result-text');
+                    const confidenceText = document.getElementById('confidence-text');
+                    const modelConfidence = document.getElementById('model-confidence');
+                    const processingTime = document.getElementById('processing-time');
+                    const confidenceImage = document.getElementById('confidence-image');
+                    const comparisonImage = document.getElementById('comparison-image');
+
+                    loadingContainer.style.display = 'none';
+                    analyzeBtn.disabled = false;
+                    resultsDiv.style.display = 'block';
+
+                    // Display result and confidence
+                    if (parsedData.output) {
+                        resultText.textContent = parsedData.output;
+                        resultText.className = `result-text ${parsedData.output.toLowerCase()}`;
+                    }
+                    
+                    if (parsedData.confidence) {
+                        confidenceText.textContent = `Confidence: ${parsedData.confidence.toFixed(2)}%`;
+                        modelConfidence.textContent = `${parsedData.confidence.toFixed(2)}%`;
+                    }
+
+                    // Update analysis details
+                    if (parsedData.processing_time) {
+                        processingTime.textContent = `${parsedData.processing_time}s`;
+                    }
+
+                    // Update graph images
+                    if (parsedData.confidence_image) {
+                        confidenceImage.src = `/static/${parsedData.confidence_image}`;
+                    }
+                    if (parsedData.comparison_image) {
+                        comparisonImage.src = `/static/${parsedData.comparison_image}`;
+                    }
+                } catch (error) {
+                    console.error('Error parsing data:', error);
+                    errorMessage.textContent = 'An error occurred while processing the results';
+                    errorMessage.style.display = 'block';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

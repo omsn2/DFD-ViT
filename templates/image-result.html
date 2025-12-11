@@ -1,0 +1,48 @@
+<style>
+    h1 {
+        text-align: center;
+        color: #222;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin-top: 40px;
+        margin-bottom: 20px;
+    }
+
+    .result-container {
+        max-width: 400px;
+        margin: 0 auto 40px;
+        padding: 20px;
+        border: 2px solid #4CAF50;
+        border-radius: 8px;
+        background-color: #fefefe;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        font-family: Arial, sans-serif;
+        color: #333;
+    }
+
+    .result-container img {
+        display: block;
+        max-width: 100%;
+        margin: 0 auto 20px;
+        border-radius: 6px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .result-container p {
+        font-size: 1.1em;
+        margin: 10px 0;
+    }
+
+    .result-container strong {
+        color: #4CAF50;
+    }
+</style>
+
+<h1>Image DeepFake Detection Result</h1>
+<div class="result-container">
+    <img src="{{ url_for('static', filename=data.image_path.split('static/')[-1].replace('\\', '/')) }}"
+        alt="Uploaded Image">
+
+    <p><strong>Result:</strong> {{ data.output }}</p>
+    <p><strong>Confidence:</strong> {{ data.confidence }}%</p>
+    <p><strong>Processing Time:</strong> {{ data.processing_time }} seconds</p>
+</div>

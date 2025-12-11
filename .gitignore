@@ -1,0 +1,53 @@
+model/
+venv/
+__pycache__/
+myenv/
+node_modules
+.env
+
+# Git backup folder (contains large files)
+.git.backup/
+.git.backup
+
+# Hardhat files
+/cache
+model/
+venv/
+__pycache__/
+myenv/
+node_modules
+.env
+
+# Hardhat files
+/cache
+/artifacts
+
+# TypeChain files
+/typechain
+/typechain-types
+
+# ===================================
+# Model Files
+# ===================================
+# Large model files (exceed GitHub 100MB limit)
+vit_model.pth
+Phishing_model/
+Phishing_model/*
+model.safetensors
+*.safetensors
+
+# General model files
+*.pt
+*.pth
+*.h5
+*.pkl
+*.joblib
+*.onnx
+*.pb
+
+# solidity-coverage files
+/coverage
+/coverage.json
+
+# Hardhat Ignition default folder for deployments against a local node
+ignition/deployments/chain-31337

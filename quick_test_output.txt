@@ -1,0 +1,45 @@
+============================================================
+Testing DFD-ViT Server
+============================================================
+
+1. Testing server import...
+   [OK] Server module imported successfully
+
+2. Checking registered routes...
+   [OK] Found 12 routes
+        - /signup
+        - /login
+        - /logout
+        - /static/<path:filename>
+        - /
+        - /detect
+        - /detect_phishing_route
+        - /privacy
+        - /terms
+        - /dashboard
+        - /api/alerts/<int:alert_id>/status
+        - /investigate/<int:alert_id>
+
+3. Testing database...
+   [OK] Database models imported
+
+4. Checking templates...
+   [OK] Found 12 templates
+
+5. Checking static directories...
+   [OK] static exists
+   [OK] static/frames exists
+   [OK] static/graphs exists
+
+============================================================
+SUMMARY
+============================================================
+
+The project appears to be set up correctly!
+
+To start the server:
+  1. Activate virtual environment: .\myenv\Scripts\Activate.ps1
+  2. Run server: python server.py
+  3. Open browser: http://localhost:3000
+
+============================================================
